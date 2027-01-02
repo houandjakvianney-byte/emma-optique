@@ -1,4 +1,3 @@
-
 export function initExpertiseExperience() {
     const section = document.querySelector('.expertise-experience');
 
@@ -9,17 +8,19 @@ export function initExpertiseExperience() {
     const currentNumber = section.querySelector('[data-expertise-current]');
     const caption = section.querySelector('[data-expertise-caption]');
 
+    if (!steps.length || !photos.length) return;
+
     const captions = [
         'LE CONSEIL AVANT TOUT',
         'LE STYLE À VOTRE IMAGE',
         'LA PRÉCISION OPTIQUE',
-        'LE SOIN DANS LA DURÉE'
+        'LE SOIN DANS LA DURÉE',
     ];
 
-    let activeIndex = 0;
+    let activeIndex = -1;
 
     function activateStep(index) {
-        if (index === activeIndex || !steps[index]) return;
+        if (index < 0 || index >= steps.length) return;
 
         activeIndex = index;
 
@@ -39,16 +40,13 @@ export function initExpertiseExperience() {
         }
 
         if (caption) {
-            caption.textContent = captions[index];
+            caption.textContent = captions[index] ?? '';
         }
     }
 
     steps.forEach((step, index) => {
         step.addEventListener('click', () => activateStep(index));
-    });
 
-    // Permet de parcourir les étapes au clavier.
-    steps.forEach((step, index) => {
         step.addEventListener('keydown', (event) => {
             if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
 
@@ -61,4 +59,6 @@ export function initExpertiseExperience() {
             activateStep(nextIndex);
         });
     });
+
+    activateStep(0);
 }

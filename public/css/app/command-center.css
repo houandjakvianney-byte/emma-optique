@@ -1,0 +1,183 @@
+
+.inventory-overview {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px 24px 35px;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    background: #fff;
+    color: #171c26;
+}
+
+.inventory-heading {
+    width: 100%;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.inventory-eyebrow {
+    color: #1249aa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.inventory-heading h2 {
+    margin: 8px 0 5px;
+    color: #171c26;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.inventory-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inventory-layout {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.inventory-chart-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 85px;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+.inventory-donut {
+    display: grid;
+    width: 210px;
+    height: 210px;
+    flex: 0 0 210px;
+    box-sizing: border-box;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        #1249aa 0 var(--healthy),
+        #e6a23c var(--healthy) var(--healthy-low),
+        #dc6262 var(--healthy-low) 100%
+    );
+    transition: background .4s ease;
+}
+
+/* Cercle intérieur */
+.inventory-donut-center {
+    display: flex;
+    width: 75%;
+    height: 75%;
+    box-sizing: border-box;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    overflow: hidden;
+}
+
+.inventory-donut-center strong {
+    color: #171c26;
+    font-size: 36px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.inventory-donut-center span {
+    margin-top: 6px;
+    color: #8792a2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.inventory-legend {
+    display: flex;
+    width: 190px;
+    flex: 0 0 190px;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 10px;
+    box-sizing: border-box;
+}
+
+.inventory-legend > div {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 11px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inventory-legend strong {
+    color: #171c26;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-healthy {
+    background: #1249aa;
+}
+
+.legend-low {
+    background: #e6a23c;
+}
+
+.legend-empty {
+    background: #dc6262;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .inventory-overview {
+        padding: 25px 16px;
+    }
+
+    .inventory-heading {
+        margin-bottom: 25px;
+    }
+
+    .inventory-chart-area {
+        flex-direction: column;
+        gap: 25px;
+        padding: 10px 0;
+    }
+
+    .inventory-donut {
+        width: 183px;
+        height: 183px;
+        flex-basis: 183px;
+    }
+
+    .inventory-legend {
+        width: 100%;
+        max-width: 240px;
+        flex: 0 1 auto;
+        padding-left: 0;
+        gap: 10px;
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .inventory-donut {
+        transition: none;
+    }
+}

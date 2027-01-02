@@ -1,4 +1,3 @@
-
 import gsap from 'gsap';
 
 export function initLoader() {
@@ -11,14 +10,31 @@ export function initLoader() {
 
     document.body.classList.add('is-loading');
 
-    const progress = loader.querySelector('[data-loader-progress]');
     const symbol = loader.querySelector('.loader-symbol');
     const wordmark = loader.querySelector('.loader-wordmark');
+    const progress = loader.querySelector('[data-loader-progress]');
     const caption = loader.querySelector('.loader-inner > p');
 
+    // Respect de la préférence de réduction des animations.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        loader.remove();
+        document.body.classList.remove('is-loading');
+        return;
+    }
+
+    let isHiding = false;
+
+    // Animation de sortie.
     const hideLoader = () => {
+        if (isHiding || !loader.isConnected) return;
+
+        isHiding = true;
+        loader.classList.add('is-leaving');
+
         const timeline = gsap.timeline({
-            defaults: { ease: 'power3.inOut' },
+            defaults: {
+                ease: 'power3.inOut'
+            },
             onComplete: () => {
                 loader.remove();
                 document.body.classList.remove('is-loading');
@@ -26,51 +42,60 @@ export function initLoader() {
         });
 
         timeline
-            .to(progress, { width: '100%', duration: 0.35 }, 0)
+            .to(progress, {
+                scaleX: 1,
+                duration: 0.3
+            }, 0)
             .to([symbol, wordmark, caption], {
-                y: -12,
+                y: -10,
                 opacity: 0,
                 duration: 0.3,
                 stagger: 0.04
-            }, 0.15)
+            }, 0.12)
             .to(loader, {
                 yPercent: -100,
-                duration: 0.85
-            }, 0.48);
+                duration: 0.75
+            }, 0.42);
     };
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        loader.remove();
-        document.body.classList.remove('is-loading');
-        return;
-    }
+    // Apparition du symbole.
+    gsap.fromTo(
+        symbol,
+        {
+            scale: 0.78,
+            opacity: 0,
+            rotate: -6
+        },
+        {
+            scale: 1,
+            opacity: 1,
+            rotate: 0,
+            duration: 0.85,
+            ease: 'back.out(1.5)'
+        }
+    );
 
-    gsap.fromTo(symbol, {
-        scale: 0.75,
-        opacity: 0,
-        rotate: -8
-    }, {
-        scale: 1,
-        opacity: 1,
-        rotate: 0,
-        duration: 0.8,
-        ease: 'back.out(1.7)'
-    });
+    // Apparition du nom et du texte.
+    gsap.fromTo(
+        [wordmark, caption],
+        {
+            y: 12,
+            opacity: 0
+        },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.12,
+            delay: 0.2,
+            ease: 'power2.out'
+        }
+    );
 
-    gsap.fromTo([wordmark, caption], {
-        y: 12,
-        opacity: 0
-    }, {
-        y: 0,
-        opacity: 1,
-        duration: 0.6,
-        stagger: 0.12,
-        delay: 0.25
-    });
-
+    // Progression visuelle.
     gsap.to(progress, {
-        width: '78%',
-        duration: 1.1,
+        scaleX: 0.78,
+        duration: 1.2,
         ease: 'power2.inOut'
     });
 
@@ -84,10 +109,8 @@ export function initLoader() {
         window.addEventListener('load', finish, { once: true });
     }
 
-    // Évite de bloquer indéfiniment l'accès au site si une ressource externe tarde.
+    // Sécurité : ne jamais bloquer l'accès au site.
     window.setTimeout(() => {
-        if (document.body.classList.contains('is-loading')) {
-            hideLoader();
-        }
+        hideLoader();
     }, 3500);
 }

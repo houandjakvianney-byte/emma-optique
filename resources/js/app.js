@@ -1,16 +1,25 @@
-import { initExpertiseExperience } from './components/expertise-experience';
-import { initCarousels } from './components/carousel';
-import { initLoader } from './components/loader';
-import { initNavigation } from './components/navigation';
-import { initScrollStory } from './modules/scroll-story';
+import Alpine from 'alpinejs';
 
-document.documentElement.classList.add('js-motion-ready');
+import { initLoader } from './components/loader.js';
+import { initNavigation } from './components/navigation.js';
+import { initExpertiseExperience } from './components/expertise-experience.js';
+import { initCarousels } from './components/carousel.js';
+import { initReveal } from './modules/reveal.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+window.Alpine = Alpine;
+
+Alpine.start();
+
+const initializeApp = () => {
     initLoader();
     initNavigation();
-    initScrollStory();
-    initCarousels();
     initExpertiseExperience();
+    initCarousels();
+    initReveal();
+};
 
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeApp, { once: true });
+} else {
+    initializeApp();
+}
